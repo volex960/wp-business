@@ -91,3 +91,20 @@ a:hover{color:var(--accent-2)}
   .site-head .wrap{flex-wrap:wrap;padding:12px 18px}
   .copy{flex-direction:column}
 }
+
+/* Contact page */
+.contact-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:start}
+.cform{background:var(--sand);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;gap:14px}
+.cform .frow{display:grid;gap:6px}
+.cform label{font-size:14px;color:var(--ink-2);font-weight:600}
+.cform input,.cform textarea{font-family:var(--font);font-size:15.5px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.cform input:focus,.cform textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.cform .btn{border:0;cursor:pointer;justify-self:start;font-family:var(--font);font-size:16px}
+.form-note{margin:0;font-size:13px;color:var(--muted)}
+.info-card{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:#fff}
+.info-card h3{margin:0 0 16px;font-size:17px}
+.info-card ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:12px}
+.info-card li{display:grid;gap:2px;font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.info-card li span{color:var(--muted);font-size:13px}
+.info-note{margin:0;font-size:12.5px;color:var(--muted);background:var(--sand);border-radius:10px;padding:10px 12px}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr;gap:24px}}
