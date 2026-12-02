@@ -61,3 +61,78 @@ function vizora_business_demo_notice() {
 	echo esc_html__( 'بيانات تجريبية: أسماء العملاء والأرقام والأسعار في هذا العرض أمثلة خيالية داخل القالب.', 'vizora-business' );
 	echo '</p></div>';
 }
+
+/**
+ * Customizer: hero copy and the demo-data notice toggle.
+ *
+ * @param WP_Customize_Manager $wp_customize Customizer instance.
+ */
+function vizora_business_customize( $wp_customize ) {
+	$wp_customize->add_section(
+		'vizora_business_home',
+		array(
+			'title'    => __( 'إعدادات VIZORA Business', 'vizora-business' ),
+			'priority' => 30,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'vizora_hero_title',
+		array(
+			'default'           => 'نبني الأنظمة التي تُشغّل عملك، لا عروضًا تُعلَّق على الحائط.',
+			'sanitize_callback' => 'sanitize_text_field',
+		)
+	);
+	$wp_customize->add_control(
+		'vizora_hero_title',
+		array(
+			'label'   => __( 'عنوان الواجهة', 'vizora-business' ),
+			'section' => 'vizora_business_home',
+			'type'    => 'text',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'vizora_hero_text',
+		array(
+			'default'           => 'فريق صغير يعمل مع الشركات المتوسطة على العمليات والتقارير والأتمتة. نبدأ بتشخيص مكتوب، وننتهي بنظام يعمل بدوننا.',
+			'sanitize_callback' => 'sanitize_textarea_field',
+		)
+	);
+	$wp_customize->add_control(
+		'vizora_hero_text',
+		array(
+			'label'   => __( 'نص الواجهة', 'vizora-business' ),
+			'section' => 'vizora_business_home',
+			'type'    => 'textarea',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'vizora_demo_mode',
+		array(
+			'default'           => true,
+			'sanitize_callback' => 'vizora_business_sanitize_checkbox',
+		)
+	);
+	$wp_customize->add_control(
+		'vizora_demo_mode',
+		array(
+			'label'       => __( 'إظهار شريط البيانات التجريبية', 'vizora-business' ),
+			'description' => __( 'أطفئه بعد أن تستبدل بيانات العرض ببياناتك.', 'vizora-business' ),
+			'section'     => 'vizora_business_home',
+			'type'        => 'checkbox',
+		)
+	);
+}
+add_action( 'customize_register', 'vizora_business_customize' );
+
+/**
+ * Sanitize a checkbox setting.
+ *
+ * @param mixed $value Raw value.
+ * @return bool
+ */
+function vizora_business_sanitize_checkbox( $value ) {
+	return (bool) $value;
+}
