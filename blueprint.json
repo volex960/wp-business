@@ -1,0 +1,22 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.2", "wp": "latest" },
+  "steps": [
+    { "step": "login", "username": "admin", "password": "demo" },
+    {
+      "step": "installTheme",
+      "themeData": { "resource": "url", "url": "https://volex960.github.io/wp-business/dist/vizora-business.zip" },
+      "options": { "activate": true }
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "VIZORA Business — ديمو",
+        "blogdescription": "قالب موقع شركة خدمات",
+        "permalink_structure": "/%postname%/",
+        "show_on_front": "posts"
+      }
+    }
+  ]
+}
